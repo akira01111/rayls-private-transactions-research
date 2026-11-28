@@ -1,7 +1,7 @@
 {
   "record_id": "RAYLS-ENYGMA-SHAREDVAULT-PROXY-CREATION-INITIAL-IMPLEMENTATION-20261128",
   "record_type": "proxy_creation_and_initial_upgrade_event",
-  "status": "in_progress",
+  "status": "creation_event_verified_historical_continuity_unresolved",
   "recorded_at_utc": "2026-11-28",
   "subject": {
     "proxy_address": "0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2",
@@ -82,10 +82,9 @@
       "The proxy therefore had an implementation assigned during its creation transaction."
     ],
     "not_established": [
-      "Whether the initial implementation remained active at block 24825928 on 2026-11-21.",
-      "Whether one or more upgrades occurred between the creation block on 2026-10-30 and transaction block 24825928.",
-      "The creation block number, pending exact receipt retrieval.",
-      "Whether implementation 0x0a3a... matches any source version already reviewed."
+      "Whether the initial implementation 0x0a3a... remained active at the 2026-11-21 target block; confirmed proposal 5 and proposal 10 upgrades occurred before that date.",
+      "Whether any upgrade path outside the enumerated direct OwnerMultisig proposal history affected the proxy before the target block.",
+      "Whether implementation 0x0a3a... corresponds to a source version reviewed in this repository."
     ],
     "chronology_context": [
       "A later Upgraded(address) event on block 25699353 (2026-11-26T22:08:28Z) points to 0x9644667cc096964bafb6a533d57873544fbfb956.",
@@ -94,9 +93,7 @@
     ]
   },
   "next_checks": [
-    "Scan Upgraded(address) logs from block 21568375 through block 24825928, inclusive, in bounded chunks.",
-    "Inspect implementation 0x0a3a9f0e41937d330a8734c3276557f1ec9ad62f metadata and source/bytecode if available.",
-    "Reconcile any pre-transaction upgrade events with the previously recorded 0xad9667049f14d1757d147f652c41dc241c57091c reference."
+    "Revisit the proxy's complete lifetime upgrade history only if an independent archive/log provider becomes available; the creation event and creation block are already verified."
   ],
   "sources": [
     {

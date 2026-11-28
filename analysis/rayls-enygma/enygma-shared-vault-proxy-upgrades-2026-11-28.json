@@ -1,9 +1,9 @@
 {
   "record_id": "RAYLS-ENYGMA-SHAREDVAULT-PROXY-UPGRADE-HISTORY-20261128",
   "record_type": "proxy_upgrade_event_investigation",
-  "status": "in_progress",
+  "status": "post_target_upgrade_chronology_reviewed_historical_slot_unavailable",
   "recorded_at_utc": "2026-11-28",
-  "scope": "Record the post-transaction ERC-1967 implementation slot and Upgraded(address) events returned by Rayls Testnet RPC. This investigation does not yet identify the implementation active at the 2026-11-21 transaction block.",
+  "scope": "Record the latest ERC-1967 implementation slot and post-target Upgraded(address) events, integrated with the direct OwnerMultisig proposal chronology. This evidence supports a best historical reconstruction for 2026-11-21 but does not provide a direct historical storage-slot read.",
   "subject": {
     "proxy_address": "0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2",
     "historical_transaction_hash": "0x09edab2bb8914aea3c905608ea9fcd09c056a470a5e150df03e0b324eff525bb",
@@ -63,26 +63,20 @@
   ],
   "interpretation": {
     "established": [
-      "The proxy's current ERC-1967 implementation slot points to 0x937471b6acdad0c77d6874d0546d6009e09cd3f0.",
-      "The RPC returned two Upgraded(address) events for this proxy after the historical transaction block in the scanned interval.",
-      "At block 25699353 the event recorded new implementation 0x9644667cc096964bafb6a533d57873544fbfb956.",
-      "At block 25714062 the event recorded new implementation 0x937471b6acdad0c77d6874d0546d6009e09cd3f0.",
-      "The current implementation was set again by an observed event on 2026-11-27."
+      "The latest-state ERC-1967 implementation slot points to 0x937471b6acdad0c77d6874d0546d6009e09cd3f0.",
+      "At block 25699353 (2026-11-26), proposal 13's execution transaction is correlated with a proxy Upgraded(address) event to 0x9644667cc096964bafb6a533d57873544fbfb956.",
+      "At block 25714062 (2026-11-27), proposal 16's execution transaction is correlated with a proxy Upgraded(address) event to 0x937471b6acdad0c77d6874d0546d6009e09cd3f0.",
+      "Earlier transaction-specific logs confirm proposal 5 installed 0x3a3f95... on 2026-11-04 and proposal 10 installed 0xad966... on 2026-11-11."
     ],
     "not_established": [
-      "Which implementation was active at block 24825928.",
-      "Whether 0x937471b6acdad0c77d6874d0546d6009e09cd3f0 was already active before the 2026-11-21 transaction.",
-      "Whether the 2026-11-26 upgrade replaced 0x937471... or another implementation; the pre-upgrade address has not yet been established.",
-      "Whether the two returned events are the complete lifetime upgrade history of the proxy; the scan began at the historical transaction block, not at proxy deployment."
+      "The direct EIP-1967 implementation-slot value at the 2026-11-21 target block; the RPC reports the historical state was pruned.",
+      "Whether an indirect or non-multisig administrative path changed the proxy between the confirmed direct OwnerMultisig events."
     ],
-    "important_alternative": "The current implementation 0x937471... may have been active before the historical transaction, then replaced by 0x964466... on 2026-11-26 and restored on 2026-11-27. The observed post-transaction events alone cannot distinguish this from a first-time installation of 0x937471... on 2026-11-27.",
+    "important_alternative": "The direct OwnerMultisig chronology supports 0xad966... as the best-supported reconstruction at the 2026-11-21 target date. This is stronger than relying on the latest implementation or the two post-target events alone, but it is not a direct historical slot proof and does not exclude administrative paths outside the enumerated proposal set.",
     "previous_audit_context": "An earlier audit artifact recorded implementation address 0xad9667049f14d1757d147f652c41dc241c57091c as the then-associated implementation, but its exact observation block/time and direct storage-slot evidence must be independently reconciled before treating it as historical proof."
   },
   "next_checks": [
-    "Retrieve the proxy address metadata from the Explorer API to identify its creation transaction and creation block.",
-    "Scan Upgraded(address) logs from proxy creation through block 24825928, using chunked eth_getLogs queries.",
-    "Inspect the two upgrade transactions and their receipts, including emitters and implementation contract creation/verification metadata.",
-    "Reconcile the earlier audit's 0xad9667049f14d1757d147f652c41dc241c57091c reference with a dated source or slot observation."
+    "Revisit only if an independent archive-state provider can return the proxy's EIP-1967 slot or a complete pre-target upgrade log history."
   ],
   "sources": [
     {

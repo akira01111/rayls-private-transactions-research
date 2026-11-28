@@ -263,8 +263,7 @@
     }
   ],
   "next_checks": [
-    "No further decoding of the six identified direct proxy grantRole proposals is required; all six role hashes, grantees, execution transactions and RoleGranted events were mapped.",
-    "Retain the historical-state-pruned caveat and the scope limitation excluding indirect/non-multisig upgrade paths."
+    "No further decoding of the six direct proxy grantRole proposals is outstanding. Reopen only if an independent historical-state source can reconstruct role membership at the target block or evidence identifies an indirect/non-multisig upgrade path."
   ],
   "sources": [
     {

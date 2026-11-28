@@ -99,23 +99,17 @@
   ],
   "chronology_assessment": {
     "verified_source_rule": "The currently verified OwnerMultisig source says proposal IDs increment from 0 and proposalCount is the next ID.",
-    "safe_conclusion": "Confirmed transaction chronology shows proposal 5 installed 0x3a3f95... on 2026-11-04 and proposal 10 installed 0xad966... on 2026-11-11. Proposals 13 and 16 installed later implementations after the 2026-11-21 target. The complete current OwnerMultisig proposal getter scan (IDs 0–23) found only two pre-target direct proxy grantRole actions, both DVP-role grants, not Owner-role grants. Therefore 0xad966... is the best-supported implementation reconstruction at the target date by confirmed direct OwnerMultisig proposal chronology and reviewed authorization. Historical storage is pruned; indirect/non-multisig paths remain outside this scan.",
+    "safe_conclusion": "Confirmed transaction-specific logs show proposal 5 installed 0x3a3f95... on 2026-11-04 and proposal 10 installed 0xad966... on 2026-11-11. Proposals 13 and 16 installed later implementations after the 2026-11-21 target. The current OwnerMultisig proposal getter scan (IDs 0–23) found ten direct SharedVaultProxy target proposals. All six direct proxy grantRole actions were decoded and their RoleGranted logs matched; the two pre-target grants (proposals 3 and 4) were DEFAULT_DVP_ROLE, not DEFAULT_OWNER_ROLE. The reviewed 0xad966... implementation gates upgrades with DEFAULT_OWNER_ROLE. Therefore 0xad966... is the best-supported reconstruction from the confirmed direct OwnerMultisig chronology and role review, not a direct historical storage observation. Indirect/non-multisig paths remain outside this scan.",
     "not_established": [
-      "Historical EIP-1967 implementation storage at block 24825927; RPC returned state-pruned error.",
-      "Exact roles and grantees in proxy-targeted grantRole proposals 3, 4, 14, 17, 21, and 22.",
-      "Whether any such grantee had authority to execute an upgrade independently of OwnerMultisig.",
-      "Any other non-enumerated or indirect upgrade path.",
-      "Historical EIP-1967 implementation storage at block 24825927; RPC returned a pruned-state error.",
-      "Indirect or non-multisig upgrade paths outside the 24 enumerated direct OwnerMultisig proposal targets.",
-      "Direct historical role-membership state at block 24825928; latest-state role checks are not a historical snapshot."
+      "The historical EIP-1967 implementation-slot value at block 24825927/24825928; the tested RPC returned a pruned-state error.",
+      "Whether an indirect or non-multisig administrative path could have changed the proxy implementation outside the enumerated direct OwnerMultisig proposal targets.",
+      "Direct historical role-membership state at block 24825928; current-state role checks do not reconstruct historical membership."
     ],
     "important_caution": "The executed=true flag is read from current state. It does not by itself reveal when the proposal was executed. Proposal IDs reflect proposal creation order under the verified source, not necessarily execution order.",
     "completed_role_review": "All six identified direct proxy grantRole proposals were decoded; transaction-specific RoleGranted events matched each role/account pair; role hashes were compared with implementation getters and _authorizeUpgrade source."
   },
   "next_checks": [
-    "Use 0xad966... only as the best-supported historical implementation reconstruction, with explicit notice that the historical storage slot was pruned.",
-    "Do not claim a direct historical EIP-1967 implementation-slot read.",
-    "Do not claim the direct OwnerMultisig proposal scan excludes every indirect or non-multisig upgrade path."
+    "Reopen the historical implementation question only if an independent archive source can return the EIP-1967 slot or complete pre-target upgrade history."
   ],
   "sources": [
     {
@@ -354,5 +348,10 @@
     ],
     "finding": "Among all 24 current OwnerMultisig proposal IDs, the only direct SharedVaultProxy grantRole actions executed before the 2026-11-21 target are proposals 3 and 4; both grant DEFAULT_DVP_ROLE. The reviewed 0xad966... implementation authorizes upgrades with DEFAULT_OWNER_ROLE. None of the six direct proxy grantRole actions grants DEFAULT_OWNER_ROLE.",
     "safe_conclusion": "Confirmed transaction chronology shows proposal 5 installed 0x3a3f95... on 2026-11-04 and proposal 10 installed 0xad966... on 2026-11-11. Proposals 13 and 16 installed later implementations after the 2026-11-21 target. The complete current OwnerMultisig proposal getter scan (IDs 0–23) found only two pre-target direct proxy grantRole actions, both DVP-role grants, not Owner-role grants. Therefore 0xad966... is the best-supported implementation reconstruction at the target date by confirmed direct OwnerMultisig proposal chronology and reviewed authorization. Historical storage is pruned; indirect/non-multisig paths remain outside this scan."
-  }
+  },
+  "publication_constraints": [
+    "Call 0xad966... the best-supported chronology reconstruction, never a directly read historical implementation.",
+    "Do not claim the 24-entry direct OwnerMultisig scan excludes indirect or non-multisig upgrade paths.",
+    "Do not describe current-state role getters as a historical role-membership snapshot."
+  ]
 }

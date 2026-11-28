@@ -1,7 +1,7 @@
 {
   "record_id": "RAYLS-ENYGMA-SHAREDVAULT-ID-AND-RECEIPT-CIRCUIT-20261128",
   "record_type": "vault_identity_and_receipt_source_mapping",
-  "status": "in_progress",
+  "status": "current_state_and_receipt_source_mapping_reviewed_historical_attribution_unresolved",
   "recorded_at_utc": "2026-11-28",
   "scope": "Identify the current SharedVault proxy configuration and compare the 2026-11-21 transferV2 receipt shape with the currently Explorer-verified SharedVault source. This record does not assert historical implementation attribution.",
   "subject": {
@@ -186,11 +186,8 @@
     ]
   },
   "next_checks": [
-    "Recover a trustworthy implementation/proxy upgrade history or historical implementation-slot value at block 24825928.",
-    "Compare historical deployed bytecode with verified source/build metadata if historical bytecode is available.",
-    "Inspect the verifier registry and key slot 3 deployment history before asserting historical circuit attribution.",
-    "Inspect wallet/circuit public-input construction and encrypted-note schema to determine the token ID committed inside the notes.",
-    "Do not infer the ERC-20 token address from vaultId=2 or assetContractAddress=0."
+    "Reopen historical circuit/implementation attribution only if historical bytecode, verifier-registry state, or archive-state data for the target block becomes available.",
+    "Reopen token-ID or output-note ownership questions only with independent wallet/circuit evidence or authorized decryption; do not infer these from vaultId=2 or a zero assetContractAddress."
   ],
   "sources": [
     {

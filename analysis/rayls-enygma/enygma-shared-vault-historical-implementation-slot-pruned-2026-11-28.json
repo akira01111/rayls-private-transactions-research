@@ -58,9 +58,7 @@
     }
   ],
   "remaining_checks": [
-    "Decode proxy-targeted grantRole proposals 3, 4, 14, 17, 21, and 22 to identify role hashes and grantees.",
-    "Inspect upgrade authorization in the implementation and determine whether any granted role could authorize an independent proxy upgrade.",
-    "Seek an independent archive-state endpoint only if one is publicly available for Rayls testnet."
+    "Revisit only if an independent archive-state endpoint or provider can return the EIP-1967 implementation slot at block 24825927/24825928. The role-grant decoding and upgrade-authorization comparison are complete in the companion records."
   ],
   "sources": [
     {

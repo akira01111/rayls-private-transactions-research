@@ -42,17 +42,15 @@
       "executed_action_id": 5
     },
     "observed_result": "The transaction-specific logs show both OwnerMultisig Executed(id=5) and SharedVaultProxy Upgraded(address) with implementation 0x3a3f95cf53d4a0bd99d9afb3c785cd969cefdf39.",
-    "implication": "Proposal 5 did install its encoded implementation. A later upgrade may supersede it; proposal 10 log confirmation is the next required check."
+    "implication": "Proposal 5 did install 0x3a3f95cf53d4a0bd99d9afb3c785cd969cefdf39 at block 22380723. Proposal 10 later installed 0xad9667049f14d1757d147f652c41dc241c57091c at block 23399976; both Executed and Upgraded events are confirmed from transaction-specific logs. Proposals 13 and 16 were executed after the historical target transaction. Proposal 5 is one completed event in the direct OwnerMultisig upgrade chronology, not proof of the implementation that remained active on 2026-11-21."
   },
   "next_checks": [
-    "Retrieve transaction-specific logs for execute(5) transaction 0xa9409e70a24ac6898cc0213b1f1e0f0617923f47e3be3781e08c01c143fdd959.",
-    "Check whether its logs contain OwnerMultisig Executed(id=5) and SharedVaultProxy Upgraded(address) with implementation 0x3a3f95cf53d4a0bd99d9afb3c785cd969cefdf39.",
-    "Cross-check execute(10) transaction-specific logs for the same event pattern and implementation 0xad966....",
-    "Review all enumerated proposals 0 through 23 for any further proxy upgrade proposal or indirect upgrade target that could affect SharedVaultProxy before block 24825928."
+    "Reopen only if an independent historical-state or deployment archive source becomes available; no further proposal 5 transaction-log confirmation is outstanding."
   ],
   "limitations": [
-    "This transaction confirms the implementation installed by proposal 5 at its execution block; it does not establish that it remained active at the historical target transaction.",
-    "The later proposal 10 upgrade event still needs transaction-specific log confirmation."
+    "The confirmed proposal 5 event establishes the implementation installed at its execution block, not the implementation at the later 2026-11-21 target block.",
+    "Historical EIP-1967 state at the target block is unavailable because the RPC reports pruned state.",
+    "The direct proposal chronology does not exclude indirect or non-multisig upgrade paths."
   ],
   "sources": [
     {

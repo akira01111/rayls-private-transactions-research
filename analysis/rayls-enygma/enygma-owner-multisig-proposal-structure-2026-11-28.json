@@ -1,7 +1,7 @@
 {
   "record_id": "RAYLS-ENYGMA-OWNER-MULTISIG-ABI-SOURCE-AND-EXECUTION-LOGS-20261128",
   "record_type": "multisig_source_abi_and_execution_log_review",
-  "status": "in_progress",
+  "status": "proposal_registry_scan_complete_with_trace_scope_limitations",
   "recorded_at_utc": "2026-11-28",
   "subject": {
     "contract": "OwnerMultisig",
@@ -119,24 +119,19 @@
   "interpretation": {
     "established": [
       "OwnerMultisig is Explorer-verified and its ABI exposes proposalCount() and proposals(uint256).",
-      "Current verified source says proposal IDs begin at zero and proposalCount is the next ID.",
-      "The two later outer transactions call execute(13) and execute(16), respectively.",
-      "Their logs include an Executed event with matching action ID and executor, consistent with the verified ABI.",
-      "The same transactions include SharedVaultProxy Upgraded(address) events with the new implementation addresses recorded above."
+      "The current read-only proposalCount() result is 24; proposal IDs 0 through 23 were queried.",
+      "Ten current proposal records directly target SharedVaultProxy: IDs 3, 4, 5, 10, 13, 14, 16, 17, 21, and 22.",
+      "The direct proxy upgrade actions are proposals 5, 10, 13, and 16. Transaction-specific logs confirm proposals 5 and 10 before the 2026-11-21 target, and proposals 13 and 16 after it.",
+      "The six direct proxy grantRole actions are proposals 3, 4, 14, 17, 21, and 22; their role hashes, grantees, execution transactions, and RoleGranted events were reviewed in the companion role-grants record."
     ],
     "not_established": [
-      "Exact internal call trace path; Explorer internal-transactions endpoint returned zero items for both.",
-      "The historical proposal IDs that targeted SharedVaultProxy before block 24825928.",
-      "Whether current proposals mapping preserves every earlier proposal and whether the source ABI/storage semantics have changed since deployment.",
-      "Which implementation was active at block 24825928."
+      "The exact internal call trace for each multisig execution; tested Explorer internal-transaction endpoints returned no items for the two later execution transactions.",
+      "Whether an indirect or non-multisig administrative path affected SharedVaultProxy outside this 24-proposal direct-target scan.",
+      "The direct historical EIP-1967 slot value at block 24825927/24825928; historical state was pruned."
     ]
   },
   "next_checks": [
-    "Call proposalCount() and proposals(13), proposals(16) through read-only eth_call; decode target, executed, value and bytes data.",
-    "Read proposals(id) for proposal IDs 0 through the current proposalCount-1 and identify targets equal to SharedVaultProxy or any intermediary that later calls it.",
-    "Inspect Proposed(uint256,address,address,uint256,bytes) logs or proposal getter records for the identified candidate actions, including target, calldata selector and embedded implementation address.",
-    "Determine proposal creation and execution block/timestamp for any upgrade-targeting action before the 2026-11-21 transaction.",
-    "Do not infer implementation-at-target from action IDs 13 or 16 alone."
+    "No further reads of current proposal IDs 0–23 are outstanding for the scoped direct-target scan. Reopen only if evidence identifies an indirect target or an independent archive source becomes available."
   ],
   "sources": [
     {

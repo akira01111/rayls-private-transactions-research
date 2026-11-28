@@ -1,9 +1,9 @@
 {
   "record_id": "RAYLS-ENYGMA-SHAREDVAULT-MULTISIG-UPGRADE-ACTIONS-20261128",
   "record_type": "multisig_upgrade_execution_transaction_review",
-  "status": "in_progress",
+  "status": "multisig_upgrade_actions_reviewed_exact_trace_path_unresolved",
   "recorded_at_utc": "2026-11-28",
-  "scope": "Review the outer transactions corresponding to two previously observed SharedVault proxy Upgraded(address) events. Internal traces and the earlier multisig proposal history have not yet been inspected.",
+  "scope": "Review of the two post-target proxy upgrade transactions, Explorer-verified OwnerMultisig metadata/source, current proposal registry (IDs 0–23), transaction-specific execution logs, and direct proxy-target proposal chronology. Internal call traces were not returned by the tested Explorer endpoints; this record does not assert that the entire upgrade history is limited to this multisig.",
   "multisig": {
     "address": "0xbf099175a241194c38e977735d59ccb22596d775",
     "explorer_label": "not yet established by metadata",
@@ -62,27 +62,21 @@
   ],
   "interpretation": {
     "established": [
-      "Both outer transactions are successful contract calls to 0xbf099175a241194c38e977735d59ccb22596d775.",
-      "Explorer decodes both outer calls as execute(uint256 id), selector 0xfe0d94c1.",
-      "The first call has action id 13 and shares its transaction hash/block with the proxy Upgraded event setting implementation 0x9644667cc096964bafb6a533d57873544fbfb956.",
-      "The second call has action id 16 and shares its transaction hash/block with the proxy Upgraded event setting implementation 0x937471b6acdad0c77d6874d0546d6009e09cd3f0.",
-      "The proxy upgrade events are emitted by the SharedVaultProxy address while the outer transaction destination is the multisig address."
+      "Both post-target outer transactions are successful calls to the verified OwnerMultisig address and decode as execute(uint256 id).",
+      "The transaction for action 13 at block 25699353 shares its hash/block with a SharedVaultProxy Upgraded(address) log setting implementation 0x9644667cc096964bafb6a533d57873544fbfb956.",
+      "The transaction for action 16 at block 25714062 shares its hash/block with a SharedVaultProxy Upgraded(address) log setting implementation 0x937471b6acdad0c77d6874d0546d6009e09cd3f0.",
+      "The verified OwnerMultisig proposal registry exposes proposalCount() and proposals(uint256); all current proposal IDs 0–23 were scanned in the companion registry record.",
+      "The direct SharedVaultProxy upgrade chronology includes proposal 5 on 2026-11-04, proposal 10 on 2026-11-11, proposal 13 on 2026-11-26, and proposal 16 on 2026-11-27."
     ],
     "not_yet_established": [
-      "The internal call trace path and call data from the multisig to the proxy.",
-      "The multisig contract name, verified source, execution semantics, and proposal storage layout.",
-      "Whether action ids 13 and 16 are sequential proposals, how proposal ids are enumerated, and how to inspect older executions.",
-      "Whether an upgrade action was executed between proxy creation block 21568375 and target transaction block 24825928.",
-      "Which implementation was active during the historical 2026-11-21 transferV2 transaction."
+      "The exact internal trace/call-frame path from the multisig execution to SharedVaultProxy; the tested internal-transactions endpoint returned zero items.",
+      "Whether an indirect or non-multisig administrative path changed SharedVaultProxy outside the enumerated direct OwnerMultisig proposal set.",
+      "The EIP-1967 implementation-slot value at the 2026-11-21 target block; the tested RPC reports pruned historical state."
     ],
     "inference_boundary": "The matching transaction hash/block and proxy-emitted Upgraded event strongly correlate each outer execute(id) transaction with an upgrade of this proxy. The internal execution route should still be confirmed from internal-transactions or raw-trace data."
   },
   "next_checks": [
-    "Query /api/v2/transactions/{hash}/internal-transactions and /raw-trace for both execution transactions to confirm the exact internal path to SharedVaultProxy and input selector.",
-    "Fetch Explorer metadata for multisig 0xbf099175a241194c38e977735d59ccb22596d775 and its verified source if available.",
-    "Inspect the multisig contract for proposal/action getters, executed proposal enumeration, creation timestamps, and proposal execution logs.",
-    "Use the multisig execution history or proposal registry to locate actions executed before block 24825928, then retrieve transaction-specific logs to identify any historical Upgraded(address) event.",
-    "Do not infer pre-transaction implementation from the current implementation or from the initial implementation alone."
+    "No further work is outstanding for the correlated outer transactions and direct proposal chronology. Reopen the internal trace or historical-slot question only if a different Explorer trace endpoint or independent archive source becomes available."
   ],
   "sources": [
     {

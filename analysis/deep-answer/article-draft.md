@@ -1,6 +1,6 @@
 # HOW CAN FINANCIAL INSTITUTIONS MAKE PRIVATE TRANSACTIONS ON A PUBLIC BLOCKCHAIN?
 
-Status: working article draft. Stage 3 self-verification is still pending, so this is not yet the final quest submission.
+Status: research-based working draft. Quest-completion checks are tracked separately from the article's research argument.
 
 ## THE APPARENT CONTRADICTION
 
@@ -57,15 +57,19 @@ The four architectures distribute those responsibilities differently. Canton com
 
 Deployment status is equally important. Ethereum Mainnet is a production public network. Canton MainNet is its documented production environment. Corda 5.2 documents production-capable dynamic application networks, but this evidence pack does not verify a named live Corda 5.2 deployment. Rayls Public Chain Mainnet launched in 2026, but Enygma Public itself remains a testnet pilot. Enygma Sovereign is a separate institutional product and must not be used to claim that Enygma Public is in production.
 
-## WHAT THE NOVEMBER 21 ENYGMA TRANSACTION SHOWS
+## WHAT THE ENYGMA EVIDENCE SHOWS
 
-A historical Enygma Public Testnet transaction examined for this research was a successful transferV2 call at block 24,825,928 on November 21, 2026. Its decoded receipt had one input, three outputs, and a ten-element statement. The public transaction evidence included one Nullifier event, three Commitment events, and three EncryptedNote events.
+The repository preserves two connected evidence layers: a historical Enygma Public Testnet transaction from November 21, followed by a read-only review of the current SharedVault source and its proxy-governance history on November 27–28. Together, they provide a technical case study of what a public observer can verify and what remains behind the privacy layer.
 
-That public surface is useful: it shows that a shielded payment still produces verifiable on-chain artifacts. It does not, on its own, reveal the private payment content or establish the meaning of every statement value. In particular, the integer 4,416,000,000,000,000,000 is directly present in the statement, but its denomination and semantic meaning are not independently established here.
+The transaction was a successful `transferV2` call at block 24,825,928. Its decoded receipt contained one input, three outputs, and a ten-element statement. The public logs included one Nullifier, three Commitments, and three EncryptedNote events. The Nullifier and commitment values in the statement match their corresponding logs, and statement[7] converts to the SharedVaultProxy address. These artifacts provide a public verification trail without revealing the plaintext payment details in the receipt.
 
-A review of the OwnerMultisig's 24 current proposals found the direct SharedVaultProxy upgrade actions and six role grants. The best-supported implementation reconstruction for the November 21 transaction is 0xad966..., based on confirmed upgrade chronology and role authorization review. This is not a direct historical storage read: the RPC reported that the relevant historical EIP-1967 state had been pruned, and indirect or non-multisig paths were not ruled out.
+The later source review found that the currently Explorer-verified SharedVault implementation maps the same one-input/three-output/ten-element receipt shape to its current `VK_ID_ERC20_JOINSPLIT_RELAYER` verifier dispatch and checks the vault address at statement[7]. This is a shape-level match, not proof that the same source version or verifier slot was active on November 21. The RPC could not return the historical EIP-1967 implementation slot because the state at the target block was pruned.
 
-The November 21 transaction is a historical case study. It is not the researcher's own required self-verification payment.
+The proxy-governance review adds another institutional point: a privacy system also depends on who can change its contracts. The current OwnerMultisig proposal getter returned 24 proposals, IDs 0–23. Transaction-specific logs confirm that proposal 5 installed implementation `0x3a3f95...` on November 4 and proposal 10 installed `0xad966...` on November 11. Proposals 13 and 16 installed later implementations on November 26 and 27. The six direct proxy role-grant proposals were decoded and matched to their `RoleGranted` logs. The two grants executed before the historical transaction were `DEFAULT_DVP_ROLE`; the reviewed `0xad966...` source gates UUPS upgrades with `DEFAULT_OWNER_ROLE`.
+
+This makes `0xad966...` the best-supported reconstruction from the direct OwnerMultisig chronology and scoped role review for the November 21 transaction. It is not a direct historical storage read, and the research does not rule out indirect or non-multisig upgrade paths. The same caution applies to the receipt: the integer `4,416,000,000,000,000,000` is observable in statement[8], but its denomination and historical fee semantics are not established. The transaction called `transferV2`, not `partialWithdrawWithRelayerFee`, so comments for that separate function cannot establish the owner or purpose of the third output.
+
+The case study therefore supports a narrow but useful conclusion: shielded payments can create public cryptographic evidence while keeping payment content private, but institutional assurance also depends on versioned source attribution, role authorization, upgrade traceability, and a separately governed auditor-access path. Enygma Public remains a testnet pilot; this investigation does not independently prove auditor decryption or production readiness.
 
 ## THE DESIGN PRINCIPLE
 
@@ -73,7 +77,7 @@ Financial institutions can make private transactions on public or shared blockch
 
 There is no single universal privacy model. Ethereum shows application-level privacy over a transparent base layer; Canton shows encrypted stakeholder views; Corda shows permissioned transaction distribution and notary trade-offs; Rayls Enygma Public documents shielded payments and a deployment auditor path on a public-chain testnet.
 
-The evidence supports the architecture principle. It does not yet establish production readiness for Enygma Public or independently prove auditor decryption. Stage 3 self-verification — one private payment submitted by the researcher on Enygma Public Testnet and inspected in the public explorer — remains necessary before this draft is treated as the final quest submission.
+The evidence supports the architecture principle. It does not establish production readiness for Enygma Public, historical verifier attribution for the November 21 transaction, or independent auditor decryption. Quest-specific self-verification requirements are separate from the research claims made in this article.
 
 ## SOURCES
 
@@ -85,3 +89,4 @@ The evidence supports the architecture principle. It does not yet establish prod
 - Canton, [Privacy Model Explained](https://docs.canton.network/overview/learn/privacy-model).
 - R3, [Corda 5.2 Transaction Privacy Enhancements](https://docs.r3.com/en/platform/corda/5.2/developing-applications/ledger/enhanced-ledger-privacy.html); [Corda Enterprise 4.10 observer nodes](https://docs.r3.com/en/platform/corda/4.10/enterprise/get-started/tutorials/supplementary-tutorials/tutorial-observer-nodes.html).
 - Rayls, [Who sees what in Enygma Public](https://docs.rayls.com/docs/enygma-public-who-sees-what); [Enygma Public testnet guide](https://docs.rayls.com/docs/try-enygma-public-on-testnet).
+- [Rayls Enygma consolidated findings and forensic evidence index](https://github.com/akira01111/rayls-private-transactions-research/blob/main/analysis/rayls-enygma/enygma-findings-summary-2026-11-28.md).

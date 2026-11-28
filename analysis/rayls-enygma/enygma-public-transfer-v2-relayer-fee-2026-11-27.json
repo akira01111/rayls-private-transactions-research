@@ -1,7 +1,7 @@
 {
   "record_id": "RAYLS-ENYGMA-TX-09EDAB2B-SOURCE-REVIEW-20261127",
   "record_type": "transaction_source_review",
-  "status": "in_progress",
+  "status": "transaction_receipt_and_source_comparison_reviewed_historical_semantics_limited",
   "recorded_at_utc": "2026-11-27",
   "network": {
     "name": "Rayls Enygma Public Testnet",
@@ -223,7 +223,7 @@
     "current_explorer_associated_implementation": "0x937471b6acdad0c77d6874d0546d6009e09cd3f0",
     "addresses_match": false,
     "historical_proxy_slot_recheck": "RPC returned a pruned historical-state error for the requested block.",
-    "conclusion": "The current verified source cannot yet be treated as proof of the code executed at the historical transaction block. A proxy implementation change between the audit snapshot and current Explorer metadata is possible, but not yet established."
+    "conclusion": "The current verified source at 0x937471... is not proof of the code executed on 2026-11-21. Separate transaction-specific Explorer logs and a read-only OwnerMultisig proposal scan support 0xad966... as the best-supported chronology reconstruction: proposal 10 installed it on 2026-11-11, while proposals 13 and 16 upgraded the proxy on 2026-11-26 and 2026-11-27. Role review found that the two pre-target direct grantRole actions gave DEFAULT_DVP_ROLE, not DEFAULT_OWNER_ROLE, which the reviewed 0xad966... source requires for UUPS upgrades. This remains a reconstruction, not a direct historical slot read, because historical state is pruned and indirect/non-multisig paths are not ruled out."
   },
   "evidence_classification": {
     "verified_facts": [
@@ -256,19 +256,15 @@
     ]
   },
   "limitations": [
-    "The earlier transaction archive explicitly recorded implementation 0xAd966704... as unverified. The current Explorer metadata now associates the proxy with a different implementation, 0x937471...; historical attribution is unresolved.",
-    "A read-only RPC historical eth_getStorageAt request for the transaction block failed because the state was pruned.",
-    "The source-level review is useful for generating a hypothesis and follow-up checks, but it does not prove historical contract execution semantics.",
-    "The transaction called transferV2, not partialWithdrawWithRelayerFee.",
-    "The 4.416e18 integer is not enough, by itself, to prove an RLS unit or a total-fee interpretation."
+    "The active EIP-1967 implementation at the exact 2026-11-21 transaction block was not directly read because the tested RPC reports pruned historical state; 0xad966... is the best-supported direct-OwnerMultisig chronology reconstruction.",
+    "The reviewed current implementation source and verifier dispatch are not automatically attributable to the historical transaction.",
+    "The direct OwnerMultisig proposal scan does not rule out indirect or non-multisig upgrade paths.",
+    "The transaction called transferV2, not partialWithdrawWithRelayerFee; comments for that separate function do not establish third-output ownership or relayer-fee semantics for this transaction.",
+    "The 4.416e18 integer is directly observed, but does not alone establish an RLS denomination, a total-fee interpretation, or ownership of an output note."
   ],
   "next_checks": [
-    "Obtain an independently timestamped historical implementation-slot record for the proxy at block 24825928, or a trustworthy deployment/upgrade history.",
-    "Compare the historical implementation's deployed bytecode hash with available verified source/build metadata if historical bytecode is obtainable.",
-    "Inspect the deployed verifier registry and verification key slot 3 as of the relevant deployment/version.",
-    "Inspect the circuit source/public signal schema for PaymentRelayerFeePublic and reconcile the 8-versus-10 comment/layout mismatch.",
-    "Keep statement[8] classified as an observed integer until token identity, decimals, and proof semantics are independently supported.",
-    "Do not assert a named fee recipient or ownership of output 2 without decryption/key ownership or other independent evidence."
+    "Reopen historical implementation/circuit attribution only if independent archive state, historical bytecode, or deployment-version evidence becomes available.",
+    "Reopen statement[8] or output-note semantics only with independently supported token identity, decimals, deployed circuit semantics, or authorized note-decryption evidence."
   ],
   "sources": [
     {

@@ -1,7 +1,7 @@
 {
   "record_id": "RAYLS-ENYGMA-SHAREDVAULT-PRETX-UPGRADE-SCAN-20261128",
   "record_type": "historical_proxy_upgrade_log_scan",
-  "status": "blocked_by_rpc_explorer_inconsistency",
+  "status": "blocked_by_historical_rpc_explorer_index_inconsistency",
   "recorded_at_utc": "2026-11-28",
   "subject": {
     "proxy_address": "0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2",
@@ -39,7 +39,7 @@
   },
   "assessment": {
     "finding": "The RPC eth_getLogs scan returned zero Upgraded events over a range that includes the proxy creation block, even though Explorer reports an Upgraded(address) event in the creation transaction at that block.",
-    "conclusion": "The zero-event RPC scan is not a complete or reconcilable historical log record. It cannot be used to infer that no upgrades occurred between deployment and the target transaction.",
+    "conclusion": "The RPC range scan returned zero Upgraded events across a range that includes the proxy creation block, although the Explorer transaction-specific creation endpoint returns an Upgraded(address) event at that block. Exact-block RPC controls reproduce the discrepancy, and the Explorer address-level logs endpoint is also empty. The later OwnerMultisig proposal/transaction review provides a best-supported direct upgrade chronology, but it does not make the historical RPC/Explorer range indexes complete or rule out indirect/non-multisig paths.",
     "possible_explanations_not_yet_tested": [
       "Historical log indexing or retention gap for old blocks in the RPC endpoint.",
       "A difference between the RPC log backend and Explorer indexed logs.",
@@ -54,11 +54,8 @@
     ]
   },
   "next_checks": [
-    "Query /api/v2/addresses/{proxy}/transactions and inspect its items and next_page_params to establish whether the address-level transaction index is usable.",
-    "If address transactions are indexed, page through proxy interactions from creation to block 24825928 and inspect calldata selectors for UUPS upgrade calls (including upgradeTo(address) and upgradeToAndCall(address,bytes)) and other admin actions.",
-    "Fetch transaction-specific logs/receipts for any candidate upgrade transactions to verify the Upgraded(address) event and new implementation address.",
-    "If address transactions also omit known creation or upgrade records, use Explorer's block transaction listing or an independent archive data source instead.",
-    "Do not infer that implementation 0x0a3a... remained active at the target transaction until a complete upgrade timeline or historical slot proof is obtained."
+    "Use an independent archive/log-indexing provider, if available, to retrieve the complete pre-target Upgraded event history or the historical EIP-1967 slot.",
+    "If no independent source is available, retain this record as blocked and preserve the conclusion that the tested RPC/Explorer range endpoints are not a complete historical record."
   ],
   "sources": [
     {
