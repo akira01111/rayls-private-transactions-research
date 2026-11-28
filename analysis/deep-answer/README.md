@@ -1,51 +1,44 @@
-# Deep Answer research records
+# Deep Answer — Comparative Research
 
-Research question: **How can financial institutions make private transactions on a public blockchain?**
+**Research question:** How can financial institutions make private transactions on a public blockchain?
 
-This directory stores the Deep Answer evidence in project-specific files and cross-project comparison records.
+This workstream compares Ethereum, Canton Network, R3 Corda, and Rayls Enygma Public across five dimensions. It is the comparative track; the transaction-level Enygma forensic investigation is maintained separately in [analysis/rayls-enygma](../rayls-enygma/README.md).
 
 ## Project evidence
 
 | Project | Network model | Transaction privacy | Auditor access | Deployment status |
 |---|---|---|---|---|
-| [Ethereum](projects/ethereum/README.md) | Reviewed | Evidence reviewed | Evidence reviewed | [Reviewed](projects/ethereum/deployment-status.md) |
-| [Canton Network](projects/canton/README.md) | Reviewed | Evidence reviewed | Evidence reviewed | [Reviewed](projects/canton/deployment-status.md) |
-| [R3 Corda](projects/corda/README.md) | Reviewed (Corda 5.2) | Corda 5.2 documentation reviewed | Enterprise 4.10 documentation reviewed | [Reviewed with version boundary](projects/corda/deployment-status.md) |
-| [Rayls Enygma Public](projects/rayls-enygma/README.md) | Reviewed | Evidence reviewed | Official mechanism documented; independent test pending | [Reviewed: Enygma Public is testnet pilot](projects/rayls-enygma/deployment-status.md) |
+| [Ethereum](projects/ethereum/README.md) | Reviewed | Reviewed | Reviewed | Reviewed |
+| [Canton Network](projects/canton/README.md) | Reviewed | Reviewed | Reviewed | Reviewed |
+| [R3 Corda](projects/corda/README.md) | Corda 5.2 reviewed | Corda 5.2 reviewed | Enterprise 4.10 example reviewed separately | Version-bounded |
+| [Rayls Enygma Public](projects/rayls-enygma/README.md) | Reviewed | Official documentation reviewed | Documented mechanism; independent decryption not tested | Testnet pilot |
 
 ## Cross-project comparisons
 
-- [Network model comparison](comparisons/network-model.md)
-- [Transaction privacy comparison](comparisons/transaction-privacy.md)
-- [Auditor access comparison](comparisons/auditor-access.md)
-- [Deployment status comparison](comparisons/deployment-status.md)
-- [Final comparison — work in progress](comparisons/final-comparison.md)
+The five-dimension synthesis is recorded in:
 
-## Institutional motivation and Stage 3
+- [Network model](comparisons/network-model.md)
+- [Transaction privacy](comparisons/transaction-privacy.md)
+- [Auditor access](comparisons/auditor-access.md)
+- [Deployment status](comparisons/deployment-status.md)
+- [Final comparison and relevance](comparisons/final-comparison.md)
 
-- [Why financial institutions consider public blockchain infrastructure](institutional-motivation.md)
-- [Stage 3 — Enygma Public self-verification checklist](stage-3-self-verification.md)
+The final comparison is complete within the documented evidence scope. It does not claim independent audits of named institutional deployments or independent decryption of Rayls' testnet auditor path. See the [comparison index](comparisons/README.md).
 
-## Historical / combined evidence records
+## Research synthesis and article
 
-- [Auditor access comparison JSON — original combined evidence record](auditor-access-comparison-2026-11-28.json)
+- [Institutional motivation](institutional-motivation.md)
+- [Answer synthesis](answer-synthesis.md)
+- [Article draft](article-draft.md)
 
-The JSON record is retained as a dated audit trail. Project-specific Markdown files are the working structure. Do not delete historical JSON records as part of normal cleanup.
+The article remains a working draft. Before submission, its opening should answer the question directly, material claims should have inline source links, and the external quest format must be checked.
 
-## Research discipline
+## Stage 3 — Enygma self-verification
 
-Every claim must be classified as one of:
-- Official documentation claim
-- Direct terminal observation / retrieved snapshot
-- Independently reproduced behavior
-- Reconstruction
-- Inference
-- Unknown / not verified
+[Stage 3 checklist](stage-3-self-verification.md) remains **pending user-submitted private payment**. The historical 2026-11-21 transaction is not a substitute.
 
-HTTP 200 and a SHA-256 hash identify a retrieved snapshot; they do not by themselves prove every semantic claim in that source. Do not generalize one product version or deployment to another.
+## Current status
 
-## Quest stages
-
-1. **Stage 1 — Research scope:** established.
-2. **Stage 2 — Comparator research:** network-model and deployment-status reviews are now harmonized. Transaction-privacy and auditor-access comparisons still need final claim-level synthesis, and the final relevance matrix remains open.
-3. **Stage 3 — Self-verification:** pending the user's own successful Enygma Public testnet private payment and inspection of its public evidence. The historical 2026-11-21 transfer does not satisfy this requirement.
+- **Stage 1 — scope:** established.
+- **Stage 2 — comparator research:** comparison completed within the stated source/version boundaries.
+- **Stage 3 — self-verification:** pending new user-submitted private payment and Explorer review.
