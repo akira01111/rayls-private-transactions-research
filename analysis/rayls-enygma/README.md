@@ -30,6 +30,12 @@ This directory contains the transaction-level investigation of one historical En
 - [Historical implementation candidate assessment](enygma-owner-multisig-historical-vault-upgrade-candidates-2026-11-28.json)
 - [Historical implementation slot RPC result](enygma-shared-vault-historical-implementation-slot-pruned-2026-11-28.json)
 
+## Historical video evidence
+
+- [21 November 2026 wallet recording — preservation and redaction notes](evidence/videos/README.md)
+
+The public-safe MP4 has been prepared locally with the visible Enygma Spend and Enygma View key fields obscured. **The MP4 binary is not yet present in this GitHub repository**; upload it at the documented path after downloading the redacted artifact. Do not upload the original unredacted recording.
+
 ## Key historical scope
 
 - Target transaction: 0x09edab2bb8914aea3c905608ea9fcd09c056a470a5e150df03e0b324eff525bb
