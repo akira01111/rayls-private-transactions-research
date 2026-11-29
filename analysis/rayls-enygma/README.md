@@ -1,19 +1,29 @@
 # Rayls Enygma — Forensic Investigation
 
-This directory contains the transaction-level investigation of a historical Enygma Public Testnet transaction and the SharedVault proxy/governance records associated with it. It also holds the planned user-run validation of the newer public-testnet DvP flow; actual test results will be added only after the user completes the steps.
+This directory contains the historical 2026-11-21 Enygma Public Testnet transaction investigation, SharedVault proxy/governance analysis, and the new 2026-11-29 Private Send plus UserRegistry auditor-escrow verification.
 
 ## Start here
 
-1. [Consolidated findings summary](enygma-findings-summary-2026-11-28.md) — conclusions, evidence classes, limits, and article direction.
-2. [Investigation checkpoint](investigation-checkpoint-2026-11-28.md) — detailed handoff and chronological record.
+1. [Current consolidated findings — 29 November](enygma-findings-summary-2026-11-29.md) — new Private Send, 13-log receipt audit, fee reconciliation, UserRegistry findings, and evidence limits.
+2. [Private Send transaction audit JSON](enygma-public-private-send-audit-2026-11-29.json) — transaction, RPC/Explorer cross-check, event inventory, and fee event.
+3. [UserRegistry auditor-escrow audit JSON](enygma-public-user-registry-auditor-escrow-2026-11-29.json) — account registration and ciphertext-presence checks for @anara and @kittynim.
+4. [Historical findings summary — 28 November](enygma-findings-summary-2026-11-28.md) — historical transaction, proxy chronology, and prior limitations.
+5. [Historical investigation checkpoint](investigation-checkpoint-2026-11-28.md) — detailed handoff and chronology.
 
 ## Research records by subject
 
-### Transaction and receipt
+### New Private Send and receipt — 29 November
+
+- [Private Send transaction and receipt audit](enygma-public-private-send-audit-2026-11-29.json)
+- [UserRegistry and auditor-encrypted record audit](enygma-public-user-registry-auditor-escrow-2026-11-29.json)
+
+The new wallet-side test records a 2 USDr shielded Send from @anara to @kittynim. The recipient wallet displayed +2 USDr. The public relay receipt has 13 decoded logs; the wallet fee split matches the on-chain FeeSettled event.
+
+### Historical transaction and receipt — 21 November
 
 - [Historical transferV2 transaction and receipt](enygma-public-transfer-v2-relayer-fee-2026-11-27.json) — transaction hash, calldata/receipt shape, event matching, statement values, and limits on fee/output interpretation.
 
-### Current source and receipt mapping
+### Current source and historical receipt mapping
 
 - [SharedVault ID and receipt-circuit comparison](enygma-shared-vault-id-and-receipt-circuit-2026-11-28.json) — latest-state getters and current verified source mapping compared with the historical receipt shape. It does not prove historical circuit attribution.
 
@@ -35,18 +45,11 @@ This directory contains the transaction-level investigation of a historical Enyg
 - [21 November 2026 redacted wallet recording](evidence/videos/nov-21-private-payment-redacted.mp4)
 - [Video preservation and redaction notes](evidence/videos/README.md)
 
-The redacted MP4 binary is committed to `main`. The original unredacted recording is not stored in this public repository. The video is historical visual corroboration, not a new Stage 3 payment.
-
-### New testnet experiment — private DvP
-
-- [Private Send and DvP testnet experiment plan](dvp-testnet-experiment-plan-2026-11-29.md)
-- [Official DvP testnet documentation review](../../sources/official-docs/rayls-enygma-public-dvp-testnet-2026-11-27.json)
-
-The Stage 3 private Send and the additional DvP experiment are separate. DvP results must not be used as a substitute for the required new shielded payment.
+The redacted MP4 binary is committed to `main`. The original unredacted recording is not stored in this public repository. The video is historical visual corroboration, not the new 29 November payment.
 
 ## Key historical scope
 
-- Target transaction: 0x09edab2bb8914aea3c905608ea9fcd09c056a470a5e150df03e0b324eff525bb
+- Target transaction: `0x09edab2bb8914aea3c905608ea9fcd09c056a470a5e150df03e0b324eff525bb`
 - Date/time: 2026-11-21 09:40:42 UTC
 - Block: 24,825,928
 - Method: `transferV2`
@@ -54,8 +57,8 @@ The Stage 3 private Send and the additional DvP experiment are separate. DvP res
 
 The implementation `0xad966...` is the best-supported direct-OwnerMultisig chronology reconstruction for the target date. It is not a direct historical EIP-1967 storage read. The RPC reported pruned historical state, and indirect/non-multisig paths remain outside the completed direct-target proposal scan.
 
-## Evidence cut-off and activity type
+## Evidence boundaries
 
-The historical transaction is from 21 November. The follow-up investigation dated 27–28 November consists of read-only Explorer/RPC/source reviews. Uploading the redacted historical video on 29 November preserves that earlier activity; it does not make it a new payment.
+Do not infer the meaning or token denomination of the historical statement[8], ownership of the third encrypted output, or historical verifier-key attribution.
 
-Do not infer the meaning or token denomination of statement[8], ownership of the third encrypted output, historical verifier-key attribution, or successful auditor decryption from the current evidence.
+For the new 29 November transaction, do not equate on-chain encrypted record presence with successful auditor decryption. The testnet's documented auditor is Rayls; a specific decryption result remains pending an authorized Auditor View confirmation.

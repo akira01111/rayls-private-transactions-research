@@ -11,7 +11,7 @@ This workstream compares Ethereum, Canton Network, R3 Corda, and Rayls Enygma Pu
 | [Ethereum](projects/ethereum/README.md) | Reviewed | Reviewed | Reviewed | Reviewed |
 | [Canton Network](projects/canton/README.md) | Reviewed | Reviewed | Reviewed | Reviewed |
 | [R3 Corda](projects/corda/README.md) | Corda 5.2 reviewed | Corda 5.2 reviewed | Enterprise 4.10 example reviewed separately | Version-bounded |
-| [Rayls Enygma Public](projects/rayls-enygma/README.md) | Reviewed | Official documentation reviewed | Documented mechanism; independent decryption not tested | Testnet pilot |
+| [Rayls Enygma Public](projects/rayls-enygma/README.md) | Reviewed | Official documentation plus user-run shielded Send inspected | Registry escrow presence verified; independent decryption remains pending | Testnet pilot |
 
 ## Cross-project comparisons
 
@@ -35,10 +35,10 @@ The article remains a working draft. Before submission, its opening should answe
 
 ## Stage 3 — Enygma self-verification
 
-[Stage 3 checklist](stage-3-self-verification.md) remains **pending user-submitted private payment**. The historical 2026-11-21 transaction is not a substitute.
+[Stage 3 checklist](stage-3-self-verification.md) is **complete for the 29 November user-submitted shielded Private Send and public on-chain audit**. The authorized auditor-decryption confirmation remains pending and is explicitly excluded from the completed claims.
 
 ## Current status
 
 - **Stage 1 — scope:** established.
 - **Stage 2 — comparator research:** comparison completed within the stated source/version boundaries.
-- **Stage 3 — self-verification:** pending new user-submitted private payment and Explorer review.
+- **Stage 3 — self-verification:** shielded Send, recipient UI, transaction receipt, event inventory, fee reconciliation, and account-level encrypted auditor-record presence completed. Authorized auditor decryption remains unverified.

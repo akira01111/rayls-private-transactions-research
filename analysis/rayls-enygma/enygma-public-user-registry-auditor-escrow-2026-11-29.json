@@ -1,0 +1,138 @@
+{
+  "record_id": "RAYLS-ENYGMA-USERREGISTRY-AUDITOR-ESCROW-2026-11-29",
+  "evidence_date": "2026-11-29",
+  "network": {
+    "name": "Rayls Public Chain Testnet",
+    "chain_id": 7295799,
+    "rpc": "https://testnet-rpc.rayls.com"
+  },
+  "method": "Read-only RPC eth_call checks using the public app deployment configuration and ABI extracted from the app's public JavaScript asset.",
+  "application_configuration": {
+    "main_registry_resolver": "kO(chainId) resolves the configured UserRegistry entry",
+    "audit_registry_resolver": "AO(chainId) prefers UserRegistryV1 and falls back to UserRegistry",
+    "selected_user_registry": {
+      "key": "UserRegistry",
+      "address": "0xA473291FFb33e2276F364fAE169f03c4406719e9",
+      "configuration_block": 23212003,
+      "contract_bytecode_present": true
+    },
+    "alternate_user_registry_v1": {
+      "key": "UserRegistryV1",
+      "address": "0x6Bd39b41f26b0A134869DEa79e3765Ce72363073",
+      "configuration_block": 21376852,
+      "contract_bytecode_present": true,
+      "username_matches_for_test_accounts": 0,
+      "registered_user_count": 5,
+      "auditor_public_key_bytes": 1184,
+      "auditor_account_array_length": 2
+    },
+    "interpretation": "The selected UserRegistry returned the matching requested usernames. The UserRegistryV1 candidate was separately inspected and did not return matching username records for these two accounts; the record does not assume V1 is deleted or universally obsolete."
+  },
+  "selected_registry_state": {
+    "address": "0xA473291FFb33e2276F364fAE169f03c4406719e9",
+    "contract_bytecode": "present",
+    "registered_user_count": 554,
+    "auditor_public_key": {
+      "present": true,
+      "byte_length": 1184,
+      "contents_recorded": false
+    },
+    "auditor_account_array_length": 7,
+    "auditor_account_statuses": [
+      {
+        "address": "0x71af09966cbed4434cca97c40fa38b8083548b95",
+        "isAuditor": true
+      },
+      {
+        "address": "0x3bffb10f6f17f15164fbc0416f1bc42c56b2c191",
+        "isAuditor": true
+      },
+      {
+        "address": "0xd04004a3715f8428674a01ffde2069c181d4b0fd",
+        "isAuditor": true
+      },
+      {
+        "address": "0x23c5a5138ad66ff376a7a20248ec47a64d7b3fc9",
+        "isAuditor": true
+      },
+      {
+        "address": "0x67359d4ed15116fc5d15c96d0f0b049bae34688f",
+        "isAuditor": false
+      },
+      {
+        "address": "0x7dd26477c7f86a1d4cdfaeb73741577def7905ef",
+        "isAuditor": false
+      },
+      {
+        "address": "0xf52b7eba863ee3378cc9dd60efd62df1bb08f567",
+        "isAuditor": false
+      }
+    ],
+    "summary": "The registry returns seven auditor-account entries, of which four currently return isAuditor=true and three return false. The array length must not be described as seven active auditors."
+  },
+  "accounts": [
+    {
+      "username": "@anara",
+      "address": "0x0c5b369ad7d0c4e051a2887575f7fc85e0ccd0b5",
+      "isRegistered": true,
+      "auditor_ciphertexts": {
+        "ml_kem_audit_ciphertext": {
+          "present": true,
+          "byte_length": 1088,
+          "contents_recorded": false
+        },
+        "aes_audit_ciphertext": {
+          "present": true,
+          "byte_length": 92,
+          "contents_recorded": false
+        }
+      }
+    },
+    {
+      "username": "@kittynim",
+      "address": "0x680d90983da58bcb7d127e3421193274e84e0efc",
+      "isRegistered": true,
+      "auditor_ciphertexts": {
+        "ml_kem_audit_ciphertext": {
+          "present": true,
+          "byte_length": 1088,
+          "contents_recorded": false
+        },
+        "aes_audit_ciphertext": {
+          "present": true,
+          "byte_length": 92,
+          "contents_recorded": false
+        }
+      }
+    }
+  ],
+  "relevant_read_functions": [
+    "ownerOfUsername(string)",
+    "isRegistered(address)",
+    "getAuditCiphertexts(address)",
+    "auditorPublicKey()",
+    "getAuditorAccounts()",
+    "isAuditor(address)"
+  ],
+  "interpretation": {
+    "verified": [
+      "both usernames resolve to distinct addresses in the selected UserRegistry",
+      "both addresses return isRegistered=true",
+      "getAuditCiphertexts returns a non-empty ML-KEM ciphertext of 1088 bytes and AES ciphertext of 92 bytes for each account",
+      "the selected registry has a non-empty auditor public key",
+      "four of seven returned auditor-account entries return isAuditor=true"
+    ],
+    "not_proven": [
+      "ciphertext presence and byte lengths do not prove successful decryption",
+      "this audit did not obtain, inspect, expose, or use personalKey or private auditor credentials",
+      "this audit does not verify that the registered auditor has actually decrypted the two account records",
+      "this audit does not independently identify the legal owner of any auditor address"
+    ]
+  },
+  "safety": {
+    "read_only_eth_call": true,
+    "transactions_submitted": false,
+    "personal_keys_or_private_keys_accessed_or_printed": false,
+    "ciphertext_contents_accessed_or_printed": false
+  }
+}

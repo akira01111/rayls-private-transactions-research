@@ -1,0 +1,236 @@
+{
+  "record_id": "RAYLS-ENYGMA-PRIVATE-SEND-2026-11-29",
+  "title": "Enygma Public Testnet — private Send transaction and read-only on-chain audit",
+  "evidence_date": "2026-11-29",
+  "network": {
+    "name": "Rayls Public Chain Testnet",
+    "chain_id_decimal": 7295799,
+    "chain_id_hex": "0x6f5337",
+    "explorer": "https://testnet-explorer.rayls.com",
+    "rpc": "https://testnet-rpc.rayls.com"
+  },
+  "wallet_observation": {
+    "sender_username": "@anara",
+    "recipient_username": "@kittynim",
+    "asset": "USDr",
+    "amount": "2 USDr",
+    "mode": "Shielded",
+    "sender_wallet_ui": "Sent 2 USDr privately",
+    "recipient_wallet_ui": "Activity showed Received +2 USDr",
+    "recipient_activity_timestamp_wib": "2026-11-29 09:55 WIB",
+    "classification": "user-supplied wallet recording and screenshots; the labels are wallet-UI evidence and are not independently encoded as usernames in the public transaction"
+  },
+  "transaction": {
+    "hash": "0x2d5f8c61aef541b21197a02c3cffa4d8ed582e4fed6cd0da158d5e7c95bfe235",
+    "block_number": 26046698,
+    "block_number_hex": "0x18d70ea",
+    "timestamp_utc": "2026-11-29T02:55:35Z",
+    "timestamp_wib": "2026-11-29T09:55:35+07:00",
+    "receipt_status": "0x1 (success)",
+    "explorer_result": "success",
+    "outer_method": "relay",
+    "outer_to": "0x57029f958917C80Db8cce0ab02d380fE9778B6c3",
+    "outer_to_label": "EnygmaRelay",
+    "outer_from": "0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8",
+    "outer_value": "0",
+    "gas_used": 2444573,
+    "gas_limit": 2981692,
+    "gas_price_wei": "48000000000",
+    "effective_gas_price_wei": "48000000000",
+    "evm_execution_fee_wei": "117339504000000000",
+    "evm_execution_fee_native_units_at_18_decimals": "0.117339504",
+    "calldata_note": "The relay calldata contains a nested SharedVault call with selector 0xaacd552c, consistent with transferV2. The outer transaction method remains relay.",
+    "receipt_log_count": 13,
+    "internal_transaction_count": 0,
+    "public_token_transfer_count": 1
+  },
+  "receipt_events": [
+    {
+      "index": 0,
+      "event": "PriceUsed",
+      "emitter": "0x6769A5A6f405861f4493ec8dFfedd13ad1a56f3A"
+    },
+    {
+      "index": 1,
+      "event": "Nullifier",
+      "emitter": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
+      "vault_id": 2,
+      "tree_number": 0
+    },
+    {
+      "index": 2,
+      "event": "Commitment",
+      "emitter": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
+      "vault_id": 2
+    },
+    {
+      "index": 3,
+      "event": "Commitment",
+      "emitter": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
+      "vault_id": 2
+    },
+    {
+      "index": 4,
+      "event": "EncryptedNote",
+      "emitter": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
+      "vault_id": 2
+    },
+    {
+      "index": 5,
+      "event": "EncryptedNote",
+      "emitter": "0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2",
+      "vault_id": 2
+    },
+    {
+      "index": 6,
+      "event": "Nullifier",
+      "emitter": "0x97b5d78DBe06D8c8c843f87b5Aa2d8587b890795",
+      "vault_id": 1,
+      "tree_number": 0
+    },
+    {
+      "index": 7,
+      "event": "Commitment",
+      "emitter": "0x97b5d78DBe06D8c8c843f87b5Aa2d8587b890795",
+      "vault_id": 1
+    },
+    {
+      "index": 8,
+      "event": "Commitment",
+      "emitter": "0x97b5d78DBe06D8c8c843f87b5Aa2d8587b890795",
+      "vault_id": 1
+    },
+    {
+      "index": 9,
+      "event": "EncryptedNote",
+      "emitter": "0x97b5d78DBe06D8c8c843f87b5Aa2d8587b890795",
+      "vault_id": 1
+    },
+    {
+      "index": 10,
+      "event": "EncryptedNote",
+      "emitter": "0x97b5d78DBe06D8c8c843f87b5Aa2d8587b890795",
+      "vault_id": 1
+    },
+    {
+      "index": 11,
+      "event": "Transfer",
+      "emitter": "0x07e17E17e17E17e17e17E17E17E17E17E17e17EA",
+      "token": "RLS",
+      "from": "0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8",
+      "to": "0x71AF09966CBED4434ccA97c40Fa38B8083548B95",
+      "amount_raw": "20160000000000000000",
+      "amount_at_18_decimals": "20.16 RLS"
+    },
+    {
+      "index": 12,
+      "event": "FeeSettled",
+      "emitter": "0x57029f958917C80Db8cce0ab02d380fE9778B6c3",
+      "token": "RLS",
+      "amount_raw": "154560000000000000000",
+      "amount_at_18_decimals": "154.56 RLS",
+      "relayer_part_raw": "134400000000000000000",
+      "relayer_part_at_18_decimals": "134.40 RLS",
+      "treasury_part_raw": "20160000000000000000",
+      "treasury_part_at_18_decimals": "20.16 RLS"
+    }
+  ],
+  "fee_reconciliation": {
+    "wallet_ui_total": "154.56 RLS",
+    "wallet_ui_breakdown": {
+      "gas_component": "134.40 RLS",
+      "rayls_foundation_component": "20.16 RLS"
+    },
+    "onchain_fee_settled_event": {
+      "total": "154.56 RLS",
+      "relayer_part": "134.40 RLS",
+      "treasury_part": "20.16 RLS"
+    },
+    "reconciliation": "wallet UI breakdown matches FeeSettled event amounts exactly",
+    "separate_evm_execution_fee": "117339504000000000 wei (= 0.117339504 native units assuming 18 decimals); this is distinct from the 154.56 RLS Enygma FeeSettled charge",
+    "recipient_of_treasury_transfer": "0x71AF09966CBED4434ccA97c40Fa38B8083548B95",
+    "recipient_identity_caveat": "the address also appears as an active auditor account in the selected UserRegistry read; the address match does not independently establish the legal/person identity or prove the economic purpose beyond the decoded FeeSettled/Transfer values"
+  },
+  "endpoint_checks": [
+    {
+      "name": "transaction page",
+      "status": 200,
+      "url": "https://testnet-explorer.rayls.com/tx/0x2d5f8c61aef541b21197a02c3cffa4d8ed582e4fed6cd0da158d5e7c95bfe235"
+    },
+    {
+      "name": "logs page",
+      "status": 200,
+      "url": "https://testnet-explorer.rayls.com/tx/0x2d5f8c61aef541b21197a02c3cffa4d8ed582e4fed6cd0da158d5e7c95bfe235?tab=logs"
+    },
+    {
+      "name": "transaction API",
+      "status": 200,
+      "url": "https://testnet-explorer.rayls.com/api/v2/transactions/0x2d5f8c61aef541b21197a02c3cffa4d8ed582e4fed6cd0da158d5e7c95bfe235"
+    },
+    {
+      "name": "logs API",
+      "status": 200,
+      "url": "https://testnet-explorer.rayls.com/api/v2/transactions/0x2d5f8c61aef541b21197a02c3cffa4d8ed582e4fed6cd0da158d5e7c95bfe235/logs"
+    },
+    {
+      "name": "token transfers API",
+      "status": 200,
+      "url": "https://testnet-explorer.rayls.com/api/v2/transactions/0x2d5f8c61aef541b21197a02c3cffa4d8ed582e4fed6cd0da158d5e7c95bfe235/token-transfers"
+    },
+    {
+      "name": "internal transactions API",
+      "status": 200,
+      "url": "https://testnet-explorer.rayls.com/api/v2/transactions/0x2d5f8c61aef541b21197a02c3cffa4d8ed582e4fed6cd0da158d5e7c95bfe235/internal-transactions"
+    },
+    {
+      "name": "RPC eth_chainId",
+      "status": 200
+    },
+    {
+      "name": "RPC eth_getTransactionByHash",
+      "status": 200
+    },
+    {
+      "name": "RPC eth_getTransactionReceipt",
+      "status": 200
+    },
+    {
+      "name": "RPC eth_getBlockByNumber",
+      "status": 200
+    },
+    {
+      "name": "five contract metadata APIs",
+      "status": 200,
+      "count": 5
+    }
+  ],
+  "classification": {
+    "directly_observed_onchain": [
+      "successful relay transaction and receipt",
+      "block, timestamp, relayer, destination relay contract, gas use and gas price",
+      "13 decoded receipt events, including Nullifier, Commitment, EncryptedNote, Transfer and FeeSettled",
+      "one public RLS token transfer matching the treasuryPart amount",
+      "no internal transactions returned by the Explorer endpoint",
+      "public endpoints and RPC calls returned HTTP 200"
+    ],
+    "wallet_ui_corrobation": [
+      "sender label @anara",
+      "recipient label @kittynim",
+      "2 USDr shielded Send flow",
+      "recipient Activity showed +2 USDr"
+    ],
+    "not_proven": [
+      "sender and recipient usernames are not recoverable from public relay sender field",
+      "public event data alone does not reveal plaintext shielded payment contents",
+      "successful decryption by an authorized auditor was not performed",
+      "legal identity behind treasury/auditor address was not independently verified"
+    ]
+  },
+  "safety": {
+    "read_only": true,
+    "transactions_submitted_by_audit": false,
+    "repository_changed_by_audit": false,
+    "private_keys_or_wallet_secrets_collected": false,
+    "raw_ciphertext_and_nullifier_values_committed": false
+  }
+}
