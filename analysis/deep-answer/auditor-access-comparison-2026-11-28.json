@@ -44,10 +44,10 @@
       "source_id": "CANTON-EXTERNAL-PARTIES-OPN",
       "publisher": "Digital Asset",
       "title": "Local and external parties",
-      "url": "https://docs.digitalasset.com/overview/3.4/explanations/canton/external-party.html",
+      "url": "https://docs.canton.network/overview/reference/external-party",
       "source_type": "official_platform_documentation",
       "retrieved_date": "2026-11-28",
-      "version_or_scope": "Canton / Daml platform documentation 3.4.",
+      "version_or_scope": "Canton / Daml platform documentation 3.4. Legacy URL was reviewed on 2026-11-29; see legacy_url and link_review_note_2026_11_29. The replacement points to the current Canton docs and is not represented as a frozen 3.4 snapshot.",
       "relevant_evidence": [
         "An Observing Participant Node (OPN) has observation permissions for a hosted party.",
         "The party entrusts its OPNs to record and provide read access to transactions involving that party.",
@@ -59,16 +59,18 @@
       "does_not_support": [
         "A network-wide auditor with visibility into all Canton transactions.",
         "Automatic access for a regulator that has not been granted the relevant party/participant relationship."
-      ]
+      ],
+      "legacy_url": "https://docs.digitalasset.com/overview/3.4/explanations/canton/external-party.html",
+      "link_review_note_2026_11_29": "Legacy Digital Asset URL redirects to an inaccessible legacy path; current Canton docs expose the Local and External Parties page at this canonical URL."
     },
     {
       "source_id": "CANTON-TOPOLOGY-PERMISSIONS",
       "publisher": "Digital Asset",
       "title": "Topology management",
-      "url": "https://docs.digitalasset.com/overview/3.4/explanations/canton/topology.html",
+      "url": "https://docs.canton.network/overview/reference/topology",
       "source_type": "official_platform_documentation",
       "retrieved_date": "2026-11-28",
-      "version_or_scope": "Canton / Daml platform documentation 3.4.",
+      "version_or_scope": "Canton / Daml platform documentation 3.4. Legacy URL was reviewed on 2026-11-29; see legacy_url and link_review_note_2026_11_29. The replacement points to the current Canton docs and is not represented as a frozen 3.4 snapshot.",
       "relevant_evidence": [
         "Observation permission means the participant node is notified only of transactions in which the hosted party is a stakeholder.",
         "Confirmation permission includes observation; submission permission includes confirmation."
@@ -79,16 +81,18 @@
       "does_not_support": [
         "An auditor can inspect transactions unrelated to the party whose activity is observed.",
         "Observation permission is globally read-only in every possible operational configuration beyond the documented permission semantics."
-      ]
+      ],
+      "legacy_url": "https://docs.digitalasset.com/overview/3.4/explanations/canton/topology.html",
+      "link_review_note_2026_11_29": "Legacy URL redirects to the What is Canton page rather than the Topology page; replaced with the current Topology page."
     },
     {
       "source_id": "CANTON-DAML-OBSERVER",
       "publisher": "Digital Asset",
       "title": "Glossary of concepts",
-      "url": "https://docs.digitalasset.com/build/3.4/reference/glossary.html",
+      "url": "https://docs.canton.network/overview/understand/glossary",
       "source_type": "official_platform_documentation",
       "retrieved_date": "2026-11-28",
-      "version_or_scope": "Daml contract model documentation 3.4.",
+      "version_or_scope": "Daml contract model documentation 3.4. Legacy URL was reviewed on 2026-11-29; see legacy_url and link_review_note_2026_11_29. The replacement points to the current Canton docs and is not represented as a frozen 3.4 snapshot.",
       "relevant_evidence": [
         "A contract observer is a party on a contract that can see that contract instance and its information.",
         "Participant nodes maintain a private contract store containing contracts the participant is privy to; there is no global contract store.",
@@ -99,7 +103,9 @@
       ],
       "does_not_support": [
         "A general-purpose regulatory auditor automatically sees every contract in a network."
-      ]
+      ],
+      "legacy_url": "https://docs.digitalasset.com/build/3.4/reference/glossary.html",
+      "link_review_note_2026_11_29": "Legacy glossary URL redirects to an inaccessible old-version path; replaced with current Canton terminology glossary."
     },
     {
       "source_id": "CORDA-OBSERVER-NODES-ENTERPRISE-410",
@@ -334,7 +340,7 @@
       "source_id": "CANTON-OPN-EXTERNAL-PARTY-2026",
       "publisher": "Digital Asset / Canton Network",
       "title": "Local and external parties — Observing participant node",
-      "url": "https://docs.digitalasset.com/overview/3.4/explanations/canton/external-party.html",
+      "url": "https://docs.canton.network/overview/reference/external-party",
       "canonical_current_url": "https://docs.canton.network/overview/reference/external-party",
       "source_type": "official_platform_documentation",
       "retrieved_date": "2026-11-28",
@@ -358,7 +364,9 @@
         "downloaded_bytes": 297586,
         "sha256": "18accaa70e6edba54de748899c9c1621dcbe6b598b671ef6e54ec92f17179020",
         "local_file": "/tmp/deep-answer-auditor/canton_external_party.html"
-      }
+      },
+      "legacy_url": "https://docs.digitalasset.com/overview/3.4/explanations/canton/external-party.html",
+      "link_review_note_2026_11_29": "Legacy Digital Asset URL redirects to an inaccessible legacy path; canonical current URL is provided."
     },
     {
       "source_id": "CORDA-OBSERVER-NODES-ENTERPRISE-410-DETAIL",
@@ -576,5 +584,36 @@
     "stale_sequence_instruction_closed": "The transaction-privacy comparison was completed after this auditor-access record was created.",
     "remaining_live_checks": "The optional Enygma registry read and Ethereum public-read demonstration are not publication blockers unless the current quest explicitly requires live demonstrations.",
     "independent_auditor_decryption": "Not performed and not claimed."
+  },
+  "link_review_2026_11_29": {
+    "status": "legacy_canton_documentation_links_replaced_with_current_canonical_targets",
+    "checked_urls": [
+      "https://docs.canton.network/overview/reference/external-party",
+      "https://docs.canton.network/overview/reference/topology",
+      "https://docs.canton.network/overview/understand/glossary"
+    ],
+    "changed_sources": [
+      {
+        "source_id": "CANTON-EXTERNAL-PARTIES-OPN",
+        "from": "https://docs.digitalasset.com/overview/3.4/explanations/canton/external-party.html",
+        "to": "https://docs.canton.network/overview/reference/external-party"
+      },
+      {
+        "source_id": "CANTON-TOPOLOGY-PERMISSIONS",
+        "from": "https://docs.digitalasset.com/overview/3.4/explanations/canton/topology.html",
+        "to": "https://docs.canton.network/overview/reference/topology"
+      },
+      {
+        "source_id": "CANTON-DAML-OBSERVER",
+        "from": "https://docs.digitalasset.com/build/3.4/reference/glossary.html",
+        "to": "https://docs.canton.network/overview/understand/glossary"
+      },
+      {
+        "source_id": "CANTON-OPN-EXTERNAL-PARTY-2026",
+        "from": "https://docs.digitalasset.com/overview/3.4/explanations/canton/external-party.html",
+        "to": "https://docs.canton.network/overview/reference/external-party"
+      }
+    ],
+    "preservation_note": "Legacy URLs are retained in each affected source record as legacy_url for provenance. The original version/scope is not silently rewritten as current documentation."
   }
 }
