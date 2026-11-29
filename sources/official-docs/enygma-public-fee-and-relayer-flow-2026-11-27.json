@@ -1,7 +1,7 @@
 {
   "record_id": "RAYLS-ENYGMA-PUBLIC-FEE-FLOW-DOC-REVIEW-20261127",
   "record_type": "official_documentation_review",
-  "status": "in_progress",
+  "status": "documentation_comparison_reviewed_historical_semantics_unresolved",
   "retrieved_date": "2026-11-27",
   "scope": "Compare current official Enygma Public documentation with the historical testnet transaction 0x09edab2b...25bb. Documentation statements are official claims, not independent proof of historical transaction behavior.",
   "sources": [
@@ -178,16 +178,34 @@
     ]
   },
   "next_investigation": [
-    "Inspect historical vault/proxy upgrade and deployment history to identify the implementation active at block 24825928.",
-    "Inspect current and historical vault token configuration and vaultId mapping to determine whether this transaction used the RLS vault or the shared vault.",
-    "Inspect the related transaction 0xacc7d175... and its recipient/contract context without assigning purpose by timing alone.",
-    "Inspect the Enygma wallet/client bundle around the transaction date for the relayer fee path, including any Multicall3 or same-proof fee-note variant."
+    "If the earlier 0xacc7d175e08b72766796807b34141185e461fcec0d72df6ccb8dc621406509b2 transaction is revisited, inspect its receipt, logs, destination, and recipient context independently. Do not identify it as a Foundation commission solely because it occurs four blocks after the payment.",
+    "Inspect a preserved wallet/client bundle or versioned frontend artifact from around 2026-11-21 only if one becomes available, to determine which documented relayer-fee variant the historical UI prepared. Do not infer historical UI behavior from the current frontend.",
+    "Reopen historical token/vault and circuit attribution only if an independent archive-state provider, historical bytecode, registry snapshot, or versioned deployment artifact becomes available.",
+    "Do not reopen the already completed scoped direct OwnerMultisig proposal scan unless new evidence identifies an indirect target or a non-multisig upgrade path."
   ],
   "change_control": {
     "raw_transaction_archive_modified": false,
     "prior_audit_classifications_modified": false,
     "source_repository_modified": false,
     "onchain_transactions_signed_or_sent": false,
-    "note": "This is a dated official-documentation comparison. It supplements rather than overwrites the historical transaction audit."
+    "note": "This is a dated official-documentation comparison. It supplements rather than overwrites the historical transaction audit.",
+    "source_documentation_comparison_preserved": true,
+    "historical_transaction_archive_modified": false,
+    "status_updated_on": "2026-11-29",
+    "status_note": "Status corrected from in_progress to reviewed because the documentation comparison is complete. Historical semantics and attribution remain unresolved and are explicitly retained above."
+  },
+  "review_update_2026_11_29": {
+    "review_scope_completed": [
+      "The historical proxy/OwnerMultisig direct-target chronology has since been reviewed in the companion Enygma forensic records. Proposal getter IDs 0–23 were scanned; confirmed direct proxy upgrades include proposals 5 and 10 before the historical transaction and proposals 13 and 16 after it.",
+      "The six direct proxy grantRole proposals were decoded and matched to transaction-specific RoleGranted logs. This improves the direct OwnerMultisig chronology but does not rule out indirect or non-multisig paths.",
+      "Current latest-state SharedVault getters and the current verified SharedVault source were reviewed in the companion receipt/source mapping record."
+    ],
+    "historical_limits_retained": [
+      "The EIP-1967 implementation slot at the 2026-11-21 target block remains unavailable because the tested RPC reports pruned historical state.",
+      "The implementation 0xad966... remains the best-supported direct-OwnerMultisig chronology reconstruction, not a direct historical storage read.",
+      "The historical token identity, statement[8] denomination/meaning, third output ownership, and exact historical circuit semantics remain unestablished.",
+      "The separate transaction 0xacc7d175e08b72766796807b34141185e461fcec0d72df6ccb8dc621406509b2 was previously noted four blocks later with an observed 0.576 RLS value; its purpose and beneficiary remain unverified."
+    ],
+    "note": "The official-documentation comparison and its evidence classification have been reviewed. Open historical questions are retained as conditional follow-ups; the record is no longer marked in_progress."
   }
 }

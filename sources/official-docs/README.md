@@ -4,6 +4,7 @@ Dated reviews of official product documentation are stored here as structured ev
 
 ## Current records
 
+- [Enygma Public DvP testnet feature review — 2026-11-27](rayls-enygma-public-dvp-testnet-2026-11-27.json)
 - [Enygma Public fee and relayer-flow documentation review — 2026-11-27](enygma-public-fee-and-relayer-flow-2026-11-27.json)
 
 ## Interpretation boundary

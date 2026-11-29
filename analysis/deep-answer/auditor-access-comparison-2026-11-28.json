@@ -566,9 +566,15 @@
     "The Corda tutorial illustrates explicit application-flow reporting to regulator nodes. It does not establish that all CorDapps or all Corda deployments report every transaction to a regulator by default."
   ],
   "next_steps": [
-    "Proceed to the next Stage 2 comparison criterion: transaction privacy, using primary documentation for Ethereum, Canton, Corda, and Rayls.",
-    "Keep the current auditor-access conclusions as documented design capabilities, not proof of any named institution's live production configuration.",
-    "For Enygma, independently compare the current deployment's auditor registry configuration with the documentation using read-only RPC calls; do not expose keys or attempt unauthorized decryption.",
-    "For Ethereum, verify public read access through RPC if a live demonstration is needed; the current official network documentation already supports the general public-read claim."
-  ]
+    "The Stage 2 transaction-privacy comparison and five-dimension final matrix have since been completed in the companion comparison files. The former instruction to proceed to transaction privacy is closed and is no longer a pending task in this record.",
+    "Keep the conclusions in this record as documented design capabilities, not proof of a named institution's live production configuration.",
+    "Optional deferred check: compare the current Enygma testnet auditor-registry configuration with the public documentation using read-only RPC only if a live-configuration check is required. This is not an auditor-decryption test. Do not obtain, expose, or use private auditor credentials.",
+    "Optional deferred check: an Ethereum public-read RPC demonstration is not required to support the existing official-documentation claim; perform it only if a separate live demonstration is specifically needed."
+  ],
+  "workflow_update_2026_11_29": {
+    "stage2_comparison_status": "completed_with_documented_scope_limits",
+    "stale_sequence_instruction_closed": "The transaction-privacy comparison was completed after this auditor-access record was created.",
+    "remaining_live_checks": "The optional Enygma registry read and Ethereum public-read demonstration are not publication blockers unless the current quest explicitly requires live demonstrations.",
+    "independent_auditor_decryption": "Not performed and not claimed."
+  }
 }

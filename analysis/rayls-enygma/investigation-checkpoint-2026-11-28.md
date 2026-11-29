@@ -35,7 +35,7 @@ The transaction invoked `transferV2`, not `partialWithdrawWithRelayerFee`. Comme
 
 The supplied MP4 is approximately 185.53 seconds, 1280×720, H.264. Sampled frames show a wallet flow with a 6 RLS transfer amount, a completion/receipt view, and the Explorer transaction page displaying the same historical transaction hash.
 
-Classification: visual corroboration for the 2026-11-21 transaction flow only. The wallet UI can show labels and an amount, but those labels are not independently bound to sender/recipient identities in the public transaction. The video is an attachment in this conversation and was not added to this GitHub repository by this update. It is not a new transaction for the current week and does not replace a separate self-submitted transaction if the current quest requires one.
+Classification: visual corroboration for the 2026-11-21 transaction flow only. The wallet UI can show labels and an amount, but those labels are not independently bound to sender/recipient identities in the public transaction. A redacted public copy is committed at [evidence/videos/nov-21-private-payment-redacted.mp4](evidence/videos/nov-21-private-payment-redacted.mp4) in commit `f1c545a43d65a8995b66eccd707a892fc6b32f25` (2026-11-29). The original unredacted video is not stored in this public repository. This is not a new transaction for the current week and does not replace a separate self-submitted payment if the current quest requires one.
 
 ## 3. Current source comparison
 

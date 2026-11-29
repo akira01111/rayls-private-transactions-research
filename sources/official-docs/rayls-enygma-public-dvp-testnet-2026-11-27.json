@@ -1,0 +1,104 @@
+{
+  "record_id": "RAYLS-ENYGMA-PUBLIC-DVP-TESTNET-20261127",
+  "record_type": "official_product_documentation_review",
+  "status": "official_documentation_reviewed_not_independently_tested",
+  "retrieved_date": "2026-11-29",
+  "publication_date": "2026-11-27",
+  "scope": "Rayls Enygma Public DvP feature announcement and testnet behavior as described by Rayls. This record preserves official product claims and provides a basis for a separate user-run test; it is not evidence that the feature has been independently tested by this researcher.",
+  "product_boundary": {
+    "product": "Rayls Enygma Public",
+    "environment": "Rayls Public Chain testnet",
+    "chain_id": 7295799,
+    "token_type": "test tokens with no real value",
+    "testnet_reset_warning": "Rayls states that the testnet may be reset.",
+    "distinction": "Do not conflate this Enygma Public testnet DvP feature with Enygma DvP on Rayls Private Networks / Enygma Sovereign."
+  },
+  "official_claims": {
+    "dvp_definition": "Two parties exchange tokens so both legs settle in one on-chain settlement, or neither leg settles.",
+    "offer_flow": [
+      "The offer creator selects one registered counterparty and specifies the token and amount offered and the token and amount requested.",
+      "The offer creator's side is locked while the offer remains open and is shown as Under offer.",
+      "The counterparty can accept the offer; on acceptance, one on-chain call spends both sides and creates the new balances.",
+      "If the counterparty does not accept, the offer creator may take the offer back or it returns at the chosen deadline."
+    ],
+    "offer_controls": {
+      "default_deadline": "One day",
+      "minimum_selected_deadline": "At least ten minutes in the future",
+      "no_end_option": true,
+      "editable_before_acceptance": [
+        "offered amount",
+        "requested amount",
+        "counterparty",
+        "deadline"
+      ],
+      "take_back_before_acceptance": true
+    },
+    "gas": "Gas for each DvP step is displayed before approval and paid from shielded RLS.",
+    "visibility": {
+      "public": "Can observe that an offer was made, its deadline, and whether it later settled, was edited, or was taken back; does not see the trading parties, tokens, or amounts.",
+      "relayer": "Rayls states the relayer sees no more than the public and does not see either account address in the submitted transactions.",
+      "counterparty": "Sees the offer terms and who made the offer.",
+      "auditor": "Can see both parties, both tokens, and both amounts, including past offers. Rayls states the Rayls Foundation holds the auditor key on this pilot."
+    },
+    "limitations_and_roadmap": [
+      "Each offer is addressed to one registered account.",
+      "Offer-by-link functionality is listed as roadmap, not current availability.",
+      "A DvP-specific fee output inside the DvP proofs is listed as roadmap, not current functionality."
+    ]
+  },
+  "evidence_classification": {
+    "official_claims": [
+      "The DvP function is available on the Enygma Public testnet with test tokens.",
+      "The two legs settle together when the offer is accepted.",
+      "The pending offer can be edited or taken back, subject to the offer state.",
+      "The visibility boundaries are as described in the official announcement."
+    ],
+    "not_independently_verified": [
+      "Successful offer creation by this researcher.",
+      "Successful acceptance and atomic settlement by two user-controlled test accounts.",
+      "The exact event/receipt representation for the current testnet deployment.",
+      "Independent auditor decryption of either party's DvP history."
+    ]
+  },
+  "experiment_separation": {
+    "stage_3_requirement": "A new user-submitted shielded Send remains a separate Stage 3 requirement. DvP must not be used as a substitute unless the official quest brief explicitly changes that requirement.",
+    "proposed_distinct_experiment": "After Stage 3 Send, use two registered accounts to offer a small shielded USDr amount against a small shielded RLS amount, then accept from the second account. Record offer and acceptance transactions separately.",
+    "no_result_claimed": true
+  },
+  "sources": [
+    {
+      "publisher": "Rayls",
+      "title": "DvP is live on the Rayls Enygma Public testnet: trade with anyone, show no one",
+      "url": "https://www.rayls.com/blog/rayls-enygma-dvp-testnet",
+      "published": "2026-11-27",
+      "retrieved": "2026-11-29",
+      "evidence": "Official announcement with DvP flow, deadline controls, visibility table, and testnet limitations."
+    },
+    {
+      "publisher": "Rayls Docs",
+      "title": "Try Enygma Public on testnet",
+      "url": "https://docs.rayls.com/docs/try-enygma-public-on-testnet",
+      "retrieved": "2026-11-29",
+      "evidence": "Official wallet, account registration, token, shield, Send, gas, and Explorer instructions."
+    },
+    {
+      "publisher": "Rayls Docs",
+      "title": "How Enygma Public works",
+      "url": "https://docs.rayls.com/docs/how-enygma-public-works",
+      "retrieved": "2026-11-29",
+      "evidence": "Official note, proof, relayer, shielded RLS gas, and payment flow."
+    }
+  ],
+  "limitations": [
+    "This record captures official documentation claims, not an independent implementation audit.",
+    "The DvP article uses illustrative wallet screenshots and test accounts; do not treat their example quantities as a required exchange ratio or price.",
+    "Do not claim auditor decryption has been independently tested.",
+    "Do not infer any production financial-market deployment from the availability of this testnet pilot."
+  ],
+  "change_control": {
+    "user_transaction_signed_or_sent": false,
+    "user_wallet_accessed_by_assistant": false,
+    "private_credentials_accessed": false,
+    "article_draft_modified": false
+  }
+}

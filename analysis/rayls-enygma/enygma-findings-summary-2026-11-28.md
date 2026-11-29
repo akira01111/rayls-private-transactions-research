@@ -32,7 +32,7 @@ The transaction used `transferV2`, not `partialWithdrawWithRelayerFee`. The comm
 
 The user-supplied MP4 is approximately 185.53 seconds long, 1280×720, H.264. Sampled frames show a wallet transfer flow displaying a 6 RLS amount, a completion/receipt view, and the Explorer transaction page with the same historical transaction hash.
 
-This is **visual corroboration for the 2026-11-21 historical flow**, not an additional chain transaction. The wallet UI's sender/recipient labels are not independently bound to on-chain identities by the transaction receipt. The attachment remains in this conversation and was not uploaded into the GitHub repository by this update.
+This is **visual corroboration for the 2026-11-21 historical flow**, not an additional chain transaction. The wallet UI's sender/recipient labels are not independently bound to on-chain identities by the transaction receipt. A redacted public copy is now committed at [evidence/videos/nov-21-private-payment-redacted.mp4](evidence/videos/nov-21-private-payment-redacted.mp4) on 2026-11-29 (commit `f1c545a`). The original unredacted recording is not stored in the public repository.
 
 The Stage 3 self-verification checklist therefore remains pending if the current quest specifically requires a new self-submitted payment. Do not represent the historical video or transaction as a new transaction completed this week.
 
