@@ -1,0 +1,2 @@
+# Exclude Markdown documentation from GitHub language statistics
+*.md linguist-detectable=false
