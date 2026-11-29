@@ -213,7 +213,7 @@
       "no internal transactions returned by the Explorer endpoint",
       "public endpoints and RPC calls returned HTTP 200"
     ],
-    "wallet_ui_corrobation": [
+    "wallet_ui_corroboration": [
       "sender label @anara",
       "recipient label @kittynim",
       "2 USDr shielded Send flow",
