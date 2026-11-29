@@ -63,5 +63,5 @@ A specific decryption of the 29 November transaction or the two accounts still r
    - Relevant official claims: deployment auditor, view-key encryption, and read-not-spend separation.
 2. [Enygma Public](https://docs.rayls.com/docs/enygma-public)
 3. [How Enygma Public works](https://docs.rayls.com/docs/how-enygma-public-works)
-4. [29 November UserRegistry audit record](../../rayls-enygma/enygma-public-user-registry-auditor-escrow-2026-11-29.json)
-5. [29 November Private Send and receipt audit](../../rayls-enygma/enygma-public-private-send-audit-2026-11-29.json)
+4. [29 November UserRegistry audit record](../../../rayls-enygma/enygma-public-user-registry-auditor-escrow-2026-11-29.json)
+5. [29 November Private Send and receipt audit](../../../rayls-enygma/enygma-public-private-send-audit-2026-11-29.json)

@@ -43,8 +43,8 @@ Shielding, unshielding and registering are public activities. When public tokens
    - Codespace retrieval: HTTP 200; 196,863 bytes.
    - SHA-256: 17704cffaf946d917d32ec35d77b6b2c00acf2aa368b835903ca6aff9e04c0d2.
 2. [How Enygma Public works](https://docs.rayls.com/docs/how-enygma-public-works)
-3. [29 November Private Send transaction audit JSON](../../rayls-enygma/enygma-public-private-send-audit-2026-11-29.json)
-4. [29 November UserRegistry auditor-escrow audit JSON](../../rayls-enygma/enygma-public-user-registry-auditor-escrow-2026-11-29.json)
+3. [29 November Private Send transaction audit JSON](../../../rayls-enygma/enygma-public-private-send-audit-2026-11-29.json)
+4. [29 November UserRegistry auditor-escrow audit JSON](../../../rayls-enygma/enygma-public-user-registry-auditor-escrow-2026-11-29.json)
 
 ## Classification and limitations
 
